@@ -1,0 +1,56 @@
+openapi: 3.0.3
+info:
+  title: Pixelmart Catalog API
+  version: 1.0.0
+  description: Lists the products sold by Pixelmart.
+servers:
+  - url: http://localhost:8080
+    description: Local (floci)
+paths:
+  /health:
+    get:
+      summary: Health check
+      operationId: getHealth
+      responses:
+        '200':
+          description: Service is healthy
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: ok
+  /products:
+    get:
+      summary: List products
+      operationId: listProducts
+      responses:
+        '200':
+          description: All products
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Product'
+components:
+  schemas:
+    Product:
+      type: object
+      required: [id, name, price, currency]
+      properties:
+        id:
+          type: string
+          example: px-001
+        name:
+          type: string
+          example: Retro pixel mug
+        price:
+          type: number
+          example: 12.9
+        currency:
+          type: string
+          example: EUR
+

@@ -1,0 +1,12 @@
+# Terraform : l'état contient le mot de passe de la base, ne jamais le commiter
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+# Node / Python
+node_modules/
+__pycache__/
+*.pyc
+# Divers
+.DS_Store
+

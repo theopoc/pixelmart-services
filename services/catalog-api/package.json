@@ -1,0 +1,14 @@
+{
+  "name": "catalog-api",
+  "version": "1.0.0",
+  "description": "Pixelmart catalog API",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}
+

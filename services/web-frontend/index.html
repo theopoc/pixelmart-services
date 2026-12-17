@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Pixelmart</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 40rem; margin: 2rem auto; }
+    li { margin: .3rem 0; }
+    .error { color: #b00020; }
+  </style>
+</head>
+<body>
+  <h1>Pixelmart</h1>
+  <p>Produits fournis par <code>catalog-api</code> :</p>
+  <ul id="products"><li>Chargement…</li></ul>
+  <script>
+    // The browser runs on your machine: catalog-api is published by floci on localhost:8080.
+    const CATALOG_API_URL = 'http://localhost:8080';
+    const list = document.getElementById('products');
+
+    function show(lines, className) {
+      list.replaceChildren(...lines.map((text) => {
+        const li = document.createElement('li');
+        li.textContent = text;
+        if (className) li.className = className;
+        return li;
+      }));
+    }
+
+    fetch(`${CATALOG_API_URL}/products`)
+      .then((res) => res.json())
+      .then((products) => show(products.map((p) => `${p.name} : ${p.price} ${p.currency}`)))
+      .catch((err) => show([`catalog-api injoignable (${err.message})`], 'error'));
+  </script>
+</body>
+</html>
+
