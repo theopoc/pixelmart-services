@@ -37,6 +37,12 @@ variable "desired_count" {
   default     = 1
 }
 
+variable "deployment_minimum_healthy_percent" {
+  description = "Part minimale de tasks saines pendant un déploiement. 0 = arrêter l'ancienne task avant de lancer la nouvelle : obligatoire sur floci, où deux tasks ne peuvent pas publier le même port sur l'hôte. Sur un vrai AWS, passe 100 (déploiement sans coupure)."
+  type        = number
+  default     = 0
+}
+
 variable "environment" {
   description = "Variables d'environnement en clair : NOM => valeur."
   type        = map(string)
@@ -69,4 +75,3 @@ variable "tags" {
   type        = map(string)
   default     = {}
 }
-
